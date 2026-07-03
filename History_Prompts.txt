@@ -1,0 +1,65 @@
+[Prompt 01 - Chọn chủ đề và định khung]
+Bạn hãy đóng vai IT Consultant & System Analyst độc lập. Tôi cần làm bài tập thiết kế SRS bằng AI theo yêu cầu: hệ thống phải có ít nhất 3 module cốt lõi và ít nhất 3 actors. Hãy đề xuất 3 chủ đề phù hợp trong danh sách đề bài, so sánh nhanh độ phức tạp nghiệp vụ, khả năng vẽ Use Case/ERD bằng Mermaid, và chọn 1 chủ đề tối ưu để đạt điểm cao.
+
+[Prompt 02 - Thiết lập bối cảnh nghiệp vụ]
+Tôi chọn chủ đề "Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS)". Hãy xây dựng bối cảnh giả định cho một chuỗi karaoke có nhiều chi nhánh, bao gồm quy mô, vấn đề hiện tại, mục tiêu chuyển đổi số, phạm vi hệ thống và các ràng buộc vận hành thực tế.
+
+[Prompt 03 - Xác định actors và phân hệ]
+Dựa trên bối cảnh trên, hãy liệt kê tối thiểu 5 actors khác nhau và tối thiểu 5 module cốt lõi. Với mỗi actor, mô tả mục tiêu, quyền truy cập chính, dữ liệu họ tạo ra hoặc sử dụng. Với mỗi module, mô tả trách nhiệm nghiệp vụ và các module liên quan.
+
+[Prompt 04 - Làm sâu actor còn thiếu]
+Danh sách actor đang thiếu vai trò "Nhân viên phục vụ" và "Kế toán/Quản trị doanh thu". Hãy bổ sung hai actor này, làm rõ sự khác nhau giữa Lễ tân, Thu ngân, Nhân viên phục vụ và Quản lý chi nhánh để Use Case không bị chồng chéo.
+
+[Prompt 05 - User stories]
+Hãy viết user stories theo mẫu "Là [actor], tôi muốn [nhu cầu], để [giá trị]". Chia theo từng actor: Khách hàng, Lễ tân, Thu ngân, Nhân viên phục vụ, Quản lý chi nhánh, Quản trị hệ thống. Mỗi actor cần 4-6 user stories, ưu tiên các luồng booking, check-in, gọi món, tính tiền, báo cáo và phân quyền.
+
+[Prompt 06 - Phạm vi chức năng theo module]
+Hãy chuyển user stories thành danh sách yêu cầu chức năng có mã FR-xx. Nhóm theo module: Quản lý đặt phòng, Quản lý phòng & lịch phòng, POS dịch vụ, Thanh toán & hóa đơn, CRM/khuyến mãi, Báo cáo & phân quyền. Với mỗi yêu cầu, ghi actor chính, mô tả, đầu vào, đầu ra và mức ưu tiên MoSCoW.
+
+[Prompt 07 - Bổ sung trạng thái nghiệp vụ]
+Yêu cầu đặt phòng còn thiếu trạng thái vòng đời. Hãy thêm trạng thái cho Booking gồm: Draft, Confirmed, CheckedIn, InService, Completed, Cancelled, NoShow. Mô tả điều kiện chuyển trạng thái, người được phép chuyển và dữ liệu cần ghi log.
+
+[Prompt 08 - Luồng nghiệp vụ chính]
+Hãy mô tả chi tiết 5 business flows: đặt phòng online, đặt phòng tại quầy, check-in phòng, gọi món trong phòng, thanh toán và đóng ca. Với mỗi flow, ghi bước chính, actor, điều kiện trước, điều kiện sau và ngoại lệ nghiệp vụ.
+
+[Prompt 09 - Yêu cầu phi chức năng]
+Hãy viết yêu cầu phi chức năng có mã NFR-xx cho hệ thống karaoke chain. Bao gồm hiệu năng, bảo mật, audit log, phân quyền, tính sẵn sàng, backup, usability cho nhân viên quầy, khả năng mở rộng nhiều chi nhánh, tích hợp thanh toán, và tuân thủ bảo vệ dữ liệu cá nhân.
+
+[Prompt 10 - Sơ đồ Use Case Mermaid]
+Hãy tạo sơ đồ Use Case bằng Mermaid cho hệ thống Karaoke Booking & POS. Sơ đồ cần có ít nhất 6 actor và các use case chính: đăng ký/đăng nhập, tìm phòng trống, đặt phòng, xác nhận đặt phòng, check-in, cập nhật trạng thái phòng, gọi món, tạo hóa đơn, thanh toán, áp dụng khuyến mãi, xem báo cáo, quản lý người dùng.
+
+[Prompt 11 - Sửa sơ đồ Use Case]
+Sơ đồ Use Case đang thiếu actor "Nhân viên phục vụ" trong luồng gọi món và thiếu "Quản lý chi nhánh" trong luồng phê duyệt hủy hóa đơn. Hãy chỉnh lại Mermaid để thể hiện rõ hai actor này và tránh nối quá nhiều đường chéo gây khó đọc.
+
+[Prompt 12 - ERD Mermaid]
+Hãy tạo ERD Mermaid cho hệ thống. Các bảng bắt buộc: Branch, Room, RoomType, Customer, Booking, BookingItem, ServiceItem, Order, OrderLine, Invoice, Payment, Promotion, User, Role, AuditLog. Thể hiện khóa chính, khóa ngoại, thuộc tính quan trọng, quan hệ 1-N và N-N nếu có.
+
+[Prompt 13 - Sửa ERD]
+ERD cần chuẩn hóa hơn: tách UserRole cho quan hệ N-N giữa User và Role, thêm bảng Shift để quản lý đóng ca, thêm trạng thái cho Room, Booking, Invoice, Payment. Hãy cập nhật ERD và giải thích ngắn vì sao các thay đổi này hợp lý.
+
+[Prompt 14 - Kiến trúc module]
+Hãy đề xuất kiến trúc hệ thống ở mức logical architecture. Bao gồm Web Admin, Staff POS, Customer Web/Mobile, API Gateway, các service nội bộ, database, cache, message queue và tích hợp bên ngoài như payment gateway, SMS/Zalo/Email. Vẽ Mermaid flowchart module-level.
+
+[Prompt 15 - API và dữ liệu]
+Hãy liệt kê các API endpoint quan trọng theo REST style cho Booking, Room, Order, Invoice, Payment, Report, User. Với mỗi endpoint, ghi method, path, actor, mục đích và dữ liệu phản hồi chính.
+
+[Prompt 16 - Ma trận phân quyền]
+Hãy tạo ma trận RBAC cho các vai trò: Customer, Receptionist, Cashier, ServiceStaff, BranchManager, SystemAdmin, Accountant. Các quyền cần bao gồm booking, room status, order, invoice, refund/cancel, report, promotion, user management, audit log.
+
+[Prompt 17 - Tiêu chí nghiệm thu]
+Hãy viết acceptance criteria cho 8 chức năng quan trọng nhất: đặt phòng, xác nhận đặt phòng, check-in, gọi món, tính tiền, thanh toán, đóng ca, báo cáo doanh thu. Dùng dạng Given/When/Then.
+
+[Prompt 18 - Rà soát lỗi logic]
+Hãy review bản SRS như giảng viên chấm bài. Tìm các điểm thiếu logic, thiếu actor, thiếu trạng thái, thiếu quan hệ ERD hoặc yêu cầu phi chức năng còn chung chung. Đề xuất chỉnh sửa cụ thể để tăng điểm phần nghiệp vụ và sơ đồ.
+
+[Prompt 19 - Tinh chỉnh theo phản biện]
+Áp dụng các đề xuất review: thêm NoShow fee, xử lý overbooking, split bill, void invoice cần quản lý phê duyệt, audit log bắt buộc cho thay đổi giá/khuyến mãi/hủy hóa đơn, và báo cáo theo chi nhánh/ca/ngày. Cập nhật nội dung SRS tương ứng.
+
+[Prompt 20 - Định dạng tài liệu nộp]
+Hãy tổ chức lại toàn bộ nội dung thành tài liệu SRS hoàn chỉnh bằng tiếng Việt, văn phong trang trọng, không có câu thừa kiểu "Here is your document". Bố cục gồm: bìa, mục lục, giới thiệu, phạm vi, actors, module, user stories, yêu cầu chức năng, yêu cầu phi chức năng, quy tắc nghiệp vụ, sơ đồ Use Case, ERD, kiến trúc, API, RBAC, acceptance criteria và kết luận.
+
+[Prompt 21 - Yêu cầu render sơ đồ]
+Hãy đảm bảo các sơ đồ Mermaid không xuất hiện dưới dạng code trong file nộp. Hãy render Use Case, ERD và kiến trúc module thành hình ảnh PNG, đặt caption rõ ràng và nhúng vào tài liệu SRS.
+
+[Prompt 22 - Kiểm tra cuối]
+Hãy kiểm tra lần cuối tài liệu theo rubric 100 điểm: Prompting 30, Logic nghiệp vụ 30, Sơ đồ Mermaid 20, Format 20. Chỉ ra các bằng chứng trong tài liệu giúp đạt điểm, và loại bỏ mọi nội dung rác từ AI hoặc placeholder.
